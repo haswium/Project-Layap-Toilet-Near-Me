@@ -88,7 +88,6 @@ CREATE POLICY "profiles_insert" ON profiles FOR INSERT WITH CHECK (
   auth.uid() = id AND role = 'user'
 );
 -- Profile updates are intentionally disabled for client roles so users cannot promote themselves.
-
 -- Toilets policies
 DROP POLICY IF EXISTS "toilets_select" ON toilets;
 DROP POLICY IF EXISTS "toilets_all_admin" ON toilets;
