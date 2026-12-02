@@ -355,8 +355,8 @@ body {
   .hero-card {
     order: 2;
     width: 100%;
-    min-height: 220px !important;
-    padding: 30px 24px;
+    min-height: 180px !important;
+    padding: 24px;
     flex: none !important;
   }
   
@@ -373,13 +373,23 @@ body {
     display: none !important;
   }
   
-  .duck-icon, .tissue-icon {
-    width: 60px;
-    height: 60px;
+  .duck-icon,
+  .tissue-icon {
+    display: none;
   }
   
   .hero-card h1 {
-    font-size: 2rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+
+  .hero-card h1 br {
+    display: none;
+  }
+
+  .hero-subtitle {
+    font-size: 1rem;
   }
   
   .greeting-text {
