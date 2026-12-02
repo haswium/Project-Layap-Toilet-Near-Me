@@ -61,7 +61,11 @@ body {
 .header-icon {
   width: 28px;
   height: 28px;
-  stroke: var(--text-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dark);
+  font-size: 24px;
 }
 
 .auth-container {
@@ -275,6 +279,10 @@ body {
   text-decoration: underline;
 }
 
+.mobile-card-nav {
+  display: none;
+}
+
 .toast-container {
   position: fixed;
   top: 20px;
@@ -333,36 +341,71 @@ body {
   }
 
   .auth-container {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    justify-content: flex-start !important;
-    gap: 16px !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    gap: 0 !important;
     padding: 0 20px !important;
     margin: 20px auto !important;
+    overflow: hidden;
   }
   
   .auth-container.signup-mode {
-    flex-direction: column !important;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .auth-container > .hero-card,
+  .auth-container > .form-card-wrapper {
+    grid-area: 1 / 1;
+    order: 0;
+    width: 100%;
+    transition: transform 0.35s ease, opacity 0.25s ease;
   }
 
   .form-card-wrapper {
-    order: 1;
-    width: 100%;
     min-height: 0 !important;
     flex: none !important;
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
   }
   
   .hero-card {
-    order: 2;
-    width: 100%;
-    min-height: 180px !important;
-    padding: 24px;
+    min-height: 200px !important;
+    padding: 40px 24px;
     flex: none !important;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .auth-container.show-hero .form-card-wrapper {
+    opacity: 0;
+    transform: translateY(100%);
+    pointer-events: none;
+  }
+
+  .auth-container.show-hero .hero-card {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .auth-container:not(.show-hero) .form-card-wrapper {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .auth-container:not(.show-hero) .hero-card {
+    opacity: 0;
+    transform: translateY(-100%);
+    pointer-events: none;
   }
   
   .form-card {
     position: relative !important; /* ✅ ikut flow, tidak absolute */
-    height: auto !important;
+    height: 100% !important;
     min-height: auto !important;
     width: 100%;
     opacity: 1 !important; /* ✅ tampilkan langsung */
@@ -373,23 +416,28 @@ body {
     display: none !important;
   }
   
-  .duck-icon,
+  .duck-icon {
+    top: 24px;
+    left: 24px;
+    width: 80px;
+    height: 80px;
+  }
+
   .tissue-icon {
-    display: none;
+    right: 20px;
+    bottom: 24px;
+    width: 72px;
+    height: 72px;
   }
   
   .hero-card h1 {
-    font-size: 1.75rem;
-    line-height: 1.2;
+    font-size: clamp(3rem, 15vw, 4rem);
+    line-height: 1.15;
     margin-bottom: 8px;
   }
 
-  .hero-card h1 br {
-    display: none;
-  }
-
   .hero-subtitle {
-    font-size: 1rem;
+    font-size: 1.5rem;
   }
   
   .greeting-text {
@@ -417,5 +465,94 @@ body {
   .toast {
     min-width: auto;
     width: 100%;
+  }
+
+  .mobile-card-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: fit-content;
+    margin: 20px auto 0;
+    padding: 8px 0;
+    border: 0;
+    background: transparent;
+    color: var(--btn-brown);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .mobile-card-nav span {
+    display: inline-block;
+  }
+
+  .mobile-card-nav[data-mobile-card="form"] span {
+    animation: nav-label-down 2.2s ease-in-out infinite;
+  }
+
+  .mobile-card-nav[data-mobile-card="hero"] span {
+    animation: nav-label-up 2.2s ease-in-out infinite;
+  }
+
+  .mobile-card-nav svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-card-nav[data-mobile-card="form"] svg {
+    animation: nav-arrow-down 2.2s ease-in-out infinite;
+  }
+
+  .mobile-card-nav[data-mobile-card="hero"] svg {
+    animation: nav-arrow-up 2.2s ease-in-out infinite;
+  }
+
+  .hero-card .mobile-card-nav {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    margin: 0;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    color: var(--form-white);
+  }
+}
+
+@keyframes nav-label-down {
+  0%, 65%, 100% { transform: translateY(0); }
+  25%, 40% { transform: translateY(2px); }
+}
+
+@keyframes nav-label-up {
+  0%, 65%, 100% { transform: translateY(0); }
+  25%, 40% { transform: translateY(-2px); }
+}
+
+@keyframes nav-arrow-down {
+  0%, 65%, 100% { transform: translateY(0); }
+  25%, 40% { transform: translateY(4px); }
+}
+
+@keyframes nav-arrow-up {
+  0%, 65%, 100% { transform: translateY(0); }
+  25%, 40% { transform: translateY(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-container > .form-card-wrapper,
+  .auth-container > .hero-card {
+    transition: none !important;
+  }
+
+  .mobile-card-nav span,
+  .mobile-card-nav svg {
+    animation: none !important;
   }
 }

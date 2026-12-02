@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
   
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="../css/main.css">
   <link rel="stylesheet" href="../css/login.css">
   <link rel="stylesheet" href="../css/components.css">
@@ -20,13 +21,10 @@
      <header class="auth-header">
        <a href="../pages/home.html" class="back-btn">&larr;</a>
       <h1 class="brand-text">Toilet Near Me.</h1>
-      <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M12 21a9 9 0 0 0 9-9c0-3-2-6-4-6h-3.3c-.6 0-1.1-.3-1.4-.7l-.6-1A2 2 0 0 0 10.1 3H6a2 2 0 0 0-2 2v9c0 3.9 3.1 7 7 7Z"/>
-        <path d="M22 15a4 4 0 0 1-4 4"/>
-      </svg>
+      <i class="fa-solid fa-toilet header-icon" aria-hidden="true"></i>
     </header>
 
-    <div class="auth-container" id="authContainer">
+    <div class="auth-container show-hero" id="authContainer">
       <!-- Hero Card -->
       <div class="hero-card">
         <svg class="duck-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
@@ -36,7 +34,7 @@
           <path d="M65 35 L72 33" stroke="#FF9800" stroke-width="2" stroke-linecap="round"/>
           <ellipse cx="48" cy="48" rx="6" ry="8" fill="#FF9800"/>
         </svg>
-        <h1>Never<br> caught<br> off guard<br> again.</h1>
+        <h1 tabindex="-1">Never<br> caught<br> off guard<br> again.</h1>
         <p class="hero-subtitle">find toilets near you.</p>
         <svg class="tissue-icon" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
           <rect x="20" y="15" width="40" height="50" rx="3" fill="#D4C5B9"/>
@@ -46,13 +44,19 @@
           <line x1="25" y1="49" x2="55" y2="49" stroke="#C9BAB0" stroke-width="1"/>
           <line x1="25" y1="56" x2="55" y2="56" stroke="#C9BAB0" stroke-width="1"/>
         </svg>
+        <button type="button" class="mobile-card-nav" data-mobile-card="form">
+          <span>Login Page</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </button>
       </div>
 
       <!-- Form Card Container -->
       <div class="form-card-wrapper">
         <!-- Login Form -->
         <div class="form-card login-form active" id="loginCard">
-          <h2 class="greeting-text">Hello!</h2>
+          <h2 class="greeting-text" tabindex="-1">Hello!</h2>
           <h3 class="form-subtitle">Log Into Your Account</h3>
 
           <form id="loginForm" class="auth-form">
@@ -72,11 +76,17 @@
           </p>
 
           <p class="switch-text">Belum punya akun? <a href="#" id="toSignup" class="switch-link">Daftar sekarang</a></p>
+          <button type="button" class="mobile-card-nav" data-mobile-card="hero">
+            <span>Kembali ke pengenalan</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 15 6-6 6 6"/>
+            </svg>
+          </button>
         </div>
 
         <!-- Sign Up Form -->
         <div class="form-card signup-form" id="signupCard">
-          <h2 class="greeting-text">Welcome!</h2>
+          <h2 class="greeting-text" tabindex="-1">Welcome!</h2>
           <h3 class="form-subtitle">Create Your Account</h3>
 
           <form id="signupForm" class="auth-form">
@@ -96,6 +106,12 @@
           </form>
 
           <p class="switch-text">Sudah punya akun? <a href="#" id="toLogin" class="switch-link">Masuk</a></p>
+          <button type="button" class="mobile-card-nav" data-mobile-card="hero">
+            <span>Kembali ke pengenalan</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m6 15 6-6 6 6"/>
+            </svg>
+          </button>
         </div>
       </div>
     </div>
@@ -115,6 +131,64 @@
       const loginCard = document.getElementById('loginCard');
       const signupCard = document.getElementById('signupCard');
       const authContainer = document.getElementById('authContainer');
+      const heroCard = authContainer.querySelector('.hero-card');
+      const formCardWrapper = authContainer.querySelector('.form-card-wrapper');
+      const mobileCardQuery = window.matchMedia('(max-width: 768px)');
+
+      const showMobileCard = (showHero, moveFocus = false) => {
+        authContainer.classList.toggle('show-hero', showHero);
+
+        if (mobileCardQuery.matches) {
+          heroCard.setAttribute('aria-hidden', String(!showHero));
+          formCardWrapper.setAttribute('aria-hidden', String(showHero));
+          heroCard.inert = !showHero;
+          formCardWrapper.inert = showHero;
+        } else {
+          heroCard.removeAttribute('aria-hidden');
+          formCardWrapper.removeAttribute('aria-hidden');
+          heroCard.inert = false;
+          formCardWrapper.inert = false;
+        }
+
+        if (moveFocus && mobileCardQuery.matches) {
+          const heading = showHero ? heroCard.querySelector('h1') : formCardWrapper.querySelector('.form-card.active .greeting-text');
+          heading?.focus({ preventScroll: true });
+        }
+      };
+
+      showMobileCard(mobileCardQuery.matches);
+      mobileCardQuery.addEventListener('change', () => {
+        showMobileCard(mobileCardQuery.matches);
+      });
+
+      authContainer.querySelectorAll('.mobile-card-nav').forEach(button => {
+        button.addEventListener('click', () => {
+          showMobileCard(button.dataset.mobileCard === 'hero', true);
+        });
+      });
+
+      let swipeStartY = null;
+      authContainer.addEventListener('touchstart', event => {
+        const target = event.target;
+        if (!mobileCardQuery.matches || (target.closest && target.closest('input, textarea, select, button, a'))) {
+          swipeStartY = null;
+          return;
+        }
+        swipeStartY = event.changedTouches[0].clientY;
+      }, { passive: true });
+
+      authContainer.addEventListener('touchend', event => {
+        if (swipeStartY === null) return;
+        const swipeDistance = event.changedTouches[0].clientY - swipeStartY;
+        swipeStartY = null;
+        if (Math.abs(swipeDistance) >= 50) {
+          showMobileCard(swipeDistance > 0);
+        }
+      }, { passive: true });
+
+      authContainer.addEventListener('touchcancel', () => {
+        swipeStartY = null;
+      }, { passive: true });
 
       const toSignup = document.getElementById('toSignup');
       const toLogin = document.getElementById('toLogin');

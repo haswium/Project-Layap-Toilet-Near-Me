@@ -493,16 +493,19 @@
   z-index: 998;
   width: 360px;
   max-width: calc(100vw - 48px);
-  padding: 14px;
-  background: #ffffff;
-  border: 1px solid #e74c3c;
-  border-radius: 15px;
-  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.12);
-  text-align: center;
-  font-family: "Inter", sans-serif;
-  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 13px;
+  background: var(--bg-cream);
+  border: 1px solid var(--taupe);
+  border-left: 4px solid var(--hero-blue);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 22px rgba(59, 43, 40, 0.14);
+  font-size: 0.84rem;
   font-weight: 600;
-  color: #e74c3c;
+  line-height: 1.4;
+  color: var(--btn-brown);
 
   opacity: 0;
   visibility: hidden;
@@ -513,6 +516,23 @@
     opacity 0.3s ease,
     transform 0.3s ease,
     visibility 0.3s;
+}
+
+.empty-state-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--yellow-cream);
+  color: var(--btn-brown);
+}
+
+.empty-state-icon i {
+  font-size: 16px;
+  line-height: 1;
 }
 
 .empty-state-banner.show {

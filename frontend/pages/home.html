@@ -93,8 +93,11 @@
     </p>
   </div>
 
-  <div id="emptyStateBanner" class="empty-state-banner">
-    🚻 Maaf, tidak ada toilet yang cocok dengan pencarian atau filter Anda.
+  <div id="emptyStateBanner" class="empty-state-banner" role="status" aria-live="polite">
+    <span class="empty-state-icon" aria-hidden="true">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </span>
+    <span>Maaf, tidak ada toilet yang cocok dengan pencarian atau filter Anda.</span>
   </div>
 
   <button class="my-location-btn" id="myLocationBtn" title="Lokasi Saya">
