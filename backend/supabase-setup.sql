@@ -84,8 +84,10 @@ DROP POLICY IF EXISTS "profiles_insert" ON profiles;
 DROP POLICY IF EXISTS "profiles_update" ON profiles;
 
 CREATE POLICY "profiles_select" ON profiles FOR SELECT USING (true);
-CREATE POLICY "profiles_insert" ON profiles FOR INSERT WITH CHECK (true); -- Aman untuk trigger & registrado
-CREATE POLICY "profiles_update" ON profiles FOR UPDATE USING (auth.uid() = id);
+CREATE POLICY "profiles_insert" ON profiles FOR INSERT WITH CHECK (
+  auth.uid() = id AND role = 'user'
+);
+-- Profile updates are intentionally disabled for client roles so users cannot promote themselves.
 
 -- Toilets policies
 DROP POLICY IF EXISTS "toilets_select" ON toilets;
