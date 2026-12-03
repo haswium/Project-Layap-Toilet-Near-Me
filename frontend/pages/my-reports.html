@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laporanku - Toilet Near Me</title>
-  
+
   <link rel="stylesheet" href="../css/main.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -12,18 +13,27 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Beth+Ellen&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
 </head>
+
 <body class="my-reports-page">
-  
-   <header class="my-reports-header">
-     <div class="flex items-center gap-2">
-       <a href="../pages/home.html" class="btn btn-secondary" style="padding:8px; border-radius:50%; width:36px; height:36px;">&larr;</a>
-       <h2 style="font-size:1.25rem;">📋 Laporanku</h2>
-     </div>
-     <a href="../pages/home.html" class="btn btn-secondary">Tutup</a>
+
+  <header class="my-reports-header">
+    <div class="flex items-center gap-2">
+      <a href="../pages/home.html" class="btn btn-secondary"
+        style="padding:8px; border-radius:50%; width:36px; height:36px;">&larr;</a>
+      <h2 style="font-size:1.25rem;">
+        <i class="fa-solid fa-clipboard-list" style="margin-right: 8px; color: #2e8dcc;"></i> Laporanku
+      </h2>
+    </div>
+    <a href="../pages/home.html" class="btn btn-secondary">Tutup</a>
   </header>
 
   <div class="my-reports-list" id="myReportsList">
@@ -32,7 +42,7 @@
 
   <div class="toast-container" id="toastContainer"></div>
 
- <!-- Scripts -->
+  <!-- Scripts -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="../js/config.js"></script>
@@ -55,4 +65,5 @@
     });
   </script>
 </body>
+
 </html>

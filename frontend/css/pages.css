@@ -148,12 +148,12 @@
 .report-page-title {
   margin: 0 0 20px;
   color: #8ec5ea;
-  font-family: "Marck Script", "Beth Ellen", cursive;
+  font-family: "Dancing Script", cursive;
   font-size: 2.6rem;
   font-weight: 700;
   text-align: center;
   letter-spacing: 1px;
-  -webkit-text-stroke: 1.2px #26557e;
+  -webkit-text-stroke: 1.3px #26557e;
   text-shadow: 0 1px 2px rgba(38, 85, 126, 0.4);
 }
 
@@ -221,7 +221,9 @@
   font-size: 0.95rem;
   color: #222222;
   box-sizing: border-box;
-  transition: border-color 0.2s, background-color 0.2s;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 .report-input::placeholder,
@@ -268,7 +270,9 @@
   justify-content: center;
   gap: 8px;
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .report-upload-area:hover,
@@ -356,11 +360,13 @@
   line-height: 1;
   color: #d1d1d1;
   padding: 2px;
-  transition: color 0.15s, transform 0.1s;
+  transition:
+    color 0.15s,
+    transform 0.1s;
 }
 
 .star-btn::before {
-  content: '★';
+  content: "★";
 }
 
 .star-btn:hover,
@@ -604,6 +610,12 @@
 
   .warning-banner {
     top: 60px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    border-radius: 12 px;
+    border: 1px solid #d8c98e;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     z-index: 1001;
   }
 }

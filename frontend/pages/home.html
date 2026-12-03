@@ -21,16 +21,18 @@
     href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-
+  <link
+    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet">
 </head>
 
 <body>
   <div id="map"></div>
 
   <header class="header">
-    <h1 class="header-title">🚽 Toilet Near Me.</h1>
-    <div class="header-actions">
+    <h1 class="header-title"><i class="fa-solid fa-toilet header-icon" aria-hidden="true"
+        style="margin-right: 10px;"></i> Toilet Near Me.</h1>
+    <div class=" header-actions">
       <a href="report.html" class="btn btn-primary hidden" id="reportToiletBtn">Buat Laporan</a>
       <a href="login.html" class="btn btn-secondary" id="guestLoginBtn">Login</a>
 
@@ -42,10 +44,14 @@
           <div class="profile-menu-greeting" id="profileGreeting">
             Hello, <span id="displayName">User</span>!
           </div>
-          <button class="profile-menu-item" id="openSettingsBtn">⚙️ Pengaturan Akun</button>
-          <a href="my-reports.html" class="profile-menu-item" id="myReportsBtn">📋 Laporanku</a>
-          <a href="../admin/admin.html" class="profile-menu-item hidden" id="adminDashboardBtn">🛡️ Dashboard Admin</a>
-          <button class="profile-menu-item" id="logoutBtn" style="border:none; width:100%; color:#d63031;">🚪
+          <a href="my-reports.html" class="profile-menu-item" id="myReportsBtn">
+            <i class="fa-solid fa-clipboard-list" style="margin-right: 8px; color: #2e8dcc;"></i>
+            Laporanku</a>
+          <a href="../admin/admin.html" class="profile-menu-item hidden" id="adminDashboardBtn">
+            <i class="fa-solid fa-shield-halved" style="margin-right: 8px; color: #2878ae;"></i>
+            Dashboard Admin</a>
+          <button class="profile-menu-item" id="logoutBtn" style="width:100%;">
+            <i class="fa-solid fa-right-from-bracket" style="margin-right: 8px; color: #b89ba6;"></i>
             Keluar</button>
         </div>
       </div>
@@ -100,10 +106,7 @@
   </div>
 
   <button class="my-location-btn" id="myLocationBtn" title="Lokasi Saya">
-    <svg viewBox="0 0 24 24">
-      <path
-        d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm9-9v2.07A9.96 9.96 0 0 0 12 2 9.96 9.96 0 0 0 3.07 7.07H5a8 8 0 0 1 7-5 8 8 0 0 1 7 5h1.93zM2 12a9.96 9.96 0 0 0 1.07 4.93H5a8 8 0 0 1 0-9.86V7.07A9.96 9.96 0 0 0 2 12zm1.07 6.93A9.96 9.96 0 0 0 12 22a9.96 9.96 0 0 0 8.93-5.07H19a8 8 0 0 1-14 0H3.07zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
-    </svg>
+    <i class="fa-solid fa-location-crosshairs"></i>
   </button>
 
   <div class="toilet-detail-panel" id="toiletDetailPanel">
@@ -195,7 +198,10 @@
     document.addEventListener('DOMContentLoaded', async () => {
       initMainMap();
       await checkAuth();
-
+      const displaySpan = document.getElementById('displayName');
+      if (displaySpan && displaySpan.innerText !== 'User') {
+        displaySpan.innerText = rapikanNama(displaySpan.innerText);
+      }
       if (currentUser) {
         const userRole = await getUserRole();
         if (userRole === 'admin') {
@@ -297,6 +303,13 @@
 
       setupSettingsModal();
     });
+  </script>
+  <script>
+    function rapikanNama(namaAsli) {
+      let nama = namaAsli.split('@')[0];
+      nama = nama.replace(/\d+/g, '');
+      return nama.charAt(0).toUpperCase() + nama.slice(1);
+    };
   </script>
 </body>
 

@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daftarkan Toilet Baru - Toilet Near Me</title>
-  
+
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  
+
   <link rel="stylesheet" href="../css/main.css">
   <link rel="stylesheet" href="../css/components.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -14,24 +15,33 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Beth+Ellen&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Beth+Ellen&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+
 </head>
+
 <body class="report-page-container">
-  
+
   <div class="report-form-container">
     <div class="report-page-header">
       <a href="home.html" class="report-back-btn" aria-label="Kembali">
-        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none"
+          stroke-linecap="round" stroke-linejoin="round">
           <polyline points="15 18 9 12 15 6"></polyline>
         </svg>
       </a>
       <h1 class="report-page-brand">Toilet Near Me.</h1>
       <div class="report-page-icon" aria-hidden="true">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 12h10M7 12a5 5 0 0 0 10 0M7 12V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v8M10 17v4M14 17v4M8 21h8" />
-        </svg>
+        <i class="fa-solid fa-toilet header-icon" aria-hidden="true"></i>
       </div>
     </div>
 
@@ -44,7 +54,8 @@
           <div class="report-map" id="reportMap"></div>
           <div class="report-map-pin">
             <svg viewBox="0 0 24 24">
-              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+              <path
+                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
             </svg>
           </div>
         </div>
@@ -106,16 +117,18 @@
 
         <div class="report-field-group">
           <label class="report-field-label" for="toiletDescription">Deskripsi (opsional)</label>
-          <textarea id="toiletDescription" class="report-textarea" placeholder="Kondisi, kebersihan, fasilitas"></textarea>
+          <textarea id="toiletDescription" class="report-textarea"
+            placeholder="Kondisi, kebersihan, fasilitas"></textarea>
         </div>
 
         <div class="report-field-group">
           <label class="report-field-label">Foto <span class="required-star">*</span></label>
           <div class="report-upload-area" id="fileUploadArea">
-            <svg class="report-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-              <polyline points="17 8 12 3 7 8"/>
-              <line x1="12" y1="3" x2="12" y2="15"/>
+            <svg class="report-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
             <span class="report-upload-text">pilih file atau ambil foto</span>
           </div>
@@ -206,7 +219,7 @@
       if (area && input) {
         area.onclick = () => input.click();
         input.onchange = (e) => handleFileSelect(e.target.files);
-        
+
         area.ondragover = (e) => { e.preventDefault(); area.classList.add('dragover'); };
         area.ondragleave = () => { area.classList.remove('dragover'); };
         area.ondrop = (e) => {
@@ -231,4 +244,5 @@
     });
   </script>
 </body>
+
 </html>
