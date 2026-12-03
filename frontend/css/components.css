@@ -54,7 +54,9 @@
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.3s, transform 0.2s;
+  transition:
+    background-color 0.3s,
+    transform 0.2s;
   font-family: "Inter", sans-serif;
   margin-top: 8px;
 }
@@ -68,7 +70,7 @@
 }
 
 .btn-primary-brown:disabled {
-  background-color: #8B7A77;
+  background-color: #8b7a77;
   cursor: not-allowed;
 }
 
@@ -169,28 +171,28 @@
 }
 
 .toast {
-    padding: 16px 24px;
-    border: var(--border-width) solid var(--black);
-    border-radius: 15px;
-    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--black);
-    background: var(--white);
-    font-weight: 700;
-    min-width: 200px;
-    animation: slideIn 0.3s ease;
+  padding: 16px 24px;
+  border: var(--border-width) solid var(--black);
+  border-radius: 15px;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--black);
+  background: var(--white);
+  font-weight: 700;
+  min-width: 200px;
+  animation: slideIn 0.3s ease;
 }
 
 .toast-success {
-    background-color: var(--primary-green);
-    color: var(--white);
+  background-color: var(--primary-green);
+  color: var(--white);
 }
 
 .toast-error {
-    background-color: var(--red);
-    color: var(--white);
+  background-color: var(--red);
+  color: var(--white);
 }
 
 .toast-warning {
-    background-color: var(--yellow);
+  background-color: var(--yellow);
 }
 
 @keyframes slideIn {
@@ -216,7 +218,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* OTP Modal Component */
@@ -249,7 +253,7 @@
   padding: 40px 32px;
   width: 90%;
   max-width: 420px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
   z-index: 1;
 }
 
@@ -286,7 +290,9 @@
   border-radius: 12px;
   background-color: var(--input-grey);
   color: var(--text-dark);
-  transition: border-color 0.2s, background-color 0.2s;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 .otp-box:focus {
@@ -307,9 +313,16 @@
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-8px); }
-  75% { transform: translateX(8px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
 }
 
 .btn-link {

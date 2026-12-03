@@ -51,7 +51,7 @@ async function loadAdminReports(status = 'pending') {
         <td><span class="badge-status status-${r.status}">${getStatusLabel(r.status)}</span></td>
         <td>
           <button class="btn btn-secondary" onclick="openReviewModal('${r.id}')" style="padding: 6px 14px; font-size: 0.85rem;">
-            👁️ Tinjau
+            Tinjau
           </button>
         </td>
       </tr>
