@@ -71,26 +71,31 @@
           <input type="checkbox" data-filter="gratis"> Gratis
         </label>
         <label class="filter-option">
-          <input type="checkbox" data-filter="air"> Staff Only
+          <input type="checkbox" data-filter="staff_only"> Staff Only
         </label>
         <label class="filter-option">
-          <input type="checkbox" data-filter="wastafel"> Akses Difabel
+          <input type="checkbox" data-filter="difabel"> Akses Difabel
         </label>
         <label class="filter-option">
-          <input type="checkbox" data-filter="difabel"> Toilet Wanita
+          <input type="checkbox" data-filter="wanita"> Toilet Wanita
         </label>
         <label class="filter-option">
-          <input type="checkbox" data-filter="wanita"> Toilet Pria
+          <input type="checkbox" data-filter="pria"> Toilet Pria
         </label>
         <label class="filter-option">
-          <input type="checkbox" data-filter="pria"> Duduk
+          <input type="checkbox" data-filter="duduk"> Duduk
         </label>
       </div>
     </div>
-    <p class="register-cta" id="registerCta">Menemukan toilet yang belum terdaftar? <a href="login.html">Daftarkan
-        lokasi disini.</a></p>
-    <div id="emptyStateBanner" class="empty-state-banner">
-      🚻 Maaf, tidak ada toilet yang cocok dengan pencarian atau filter Anda.
+    <p class="register-cta" id="registerCta">
+      <span class="register-cta-message">Menemukan toilet yang belum terdaftar?</span>
+      <a href="login.html">Daftarkan lokasi di sini.</a>
+    </p>
+    <div id="emptyStateBanner" class="empty-state-banner" role="status" aria-live="polite">
+      <span class="empty-state-icon" aria-hidden="true">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </span>
+      <span>Maaf, tidak ada toilet yang cocok dengan pencarian atau filter Anda.</span>
     </div>
   </div>
 
