@@ -7,6 +7,8 @@ let toiletMarkers = [];
 let allToilets = [];
 let currentToilet = null;
 let activeFilters = [];
+let userLat = null;
+let userLng = null;
 
 function initMainMap() {
   if (!document.getElementById('map')) return;
@@ -157,7 +159,20 @@ function showToiletDetail(toilet) {
   if (imgEl) imgEl.src = primaryImg;
   if (mImgEl) mImgEl.src = primaryImg; 
 
+  let jarakText = "Aktifkan lokasi untuk melihat jarak";
+  let jarakStyle = "color: #999; font-style: italic;";
+
+  if (userLat !== null && userLng !== null) {
+    const km = hitungJarak(userLat, userLng, toilet.latitude, toilet.longitude);
+    jarakText = formatJarak(km);
+    jarakStyle = "color: #2563EB; font-weight: 700;";
+  }
+
   let infoHtml = `
+    <div class="toilet-detail-info-item">
+      <span>Jarak dari Anda</span>
+      <span-style="${jarakStyle}">${jarakText}</span>
+    </div>
     <div class="toilet-detail-info-item">
       <span>Harga</span>
       <span>${toilet.price_type === 'gratis' ? 'Gratis' : formatCurrency(toilet.price)}</span>
@@ -227,6 +242,8 @@ function getUserLocation() {
     (pos) => {
       const lat = pos.coords.latitude;
       const lng = pos.coords.longitude;
+      userLat = lat;
+      userLng = lng;
       const userLatLng = L.latLng(lat, lng);
 
       if (userMarker) map.removeLayer(userMarker);
@@ -251,6 +268,8 @@ function getUserLocation() {
         }).addTo(map);
 
         map.setView([lat, lng], 16);
+
+        if (curretnToilet) showToiletDetail(currentToilet);
       } else {
         console.log("User di luar area ITS:", lat, lng);
         showToast('⚠️ Anda berada di luar area jangkauan aplikasi (ITS).', 'warning');
