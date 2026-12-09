@@ -9,6 +9,7 @@ let currentToilet = null;
 let activeFilters = [];
 let userLat = null;
 let userLng = null;
+let watchId = null;
 
 function initMainMap() {
   if (!document.getElementById('map')) return;
@@ -238,47 +239,60 @@ function getUserLocation() {
     return;
   }
 
-  navigator.geolocation.getCurrentPosition(
+  if (watchId !== null) {
+    navigator.geolocation.clearWatch(watchId);
+  }
+
+  watchId = navigator.geolocation.watchPosition(
     (pos) => {
       const lat = pos.coords.latitude;
       const lng = pos.coords.longitude;
-      userLat = lat;
-      userLng = lng;
       const userLatLng = L.latLng(lat, lng);
 
-      if (userMarker) map.removeLayer(userMarker);
+      userLat = lat;
+      userLng = lng;
 
-      const isInsideITS = ITS_HOME_BOUNDS ? ITS_HOME_BOUNDS.contains(userLatLng) : true;
-
-      if (isInsideITS) {
-        userMarker = L.marker([lat, lng], {
-          icon: L.divIcon({
-            className: 'user-marker',
-            html: `<div style="
-              width: 20px;
-              height: 20px;
-              background: #98C9E8;
-              border: 3px solid #111111;
-              border-radius: 50%;
-              box-shadow: 2px 2px 0 #111111;
-            "></div>`,
-            iconSize: [20, 20],
-            iconAnchor: [10, 10]
-          })
-        }).addTo(map);
-
-        map.setView([lat, lng], 16);
-
-        if (curretnToilet) showToiletDetail(currentToilet);
+      if (userMarker) {
+        userMarker.setLatLng(userLatLng); 
       } else {
-        console.log("User di luar area ITS:", lat, lng);
-        showToast('⚠️ Anda berada di luar area jangkauan aplikasi (ITS).', 'warning');
+        const isInsideITS = ITS_HOME_BOUNDS ? ITS_HOME_BOUNDS.contains(userLatLng) : true;
+
+        if (isInsideITS) {
+          userMarker = L.marker([lat, lng], {
+            icon: L.divIcon({
+              className: 'user-marker',
+              html: `<div style="
+                width: 20px;
+                height: 20px;
+                background: #98C9E8;
+                border: 3px solid #111111;
+                border-radius: 50%;
+                box-shadow: 2px 2px 0 #111111;
+              "></div>`,
+              iconSize: [20, 20],
+              iconAnchor: [10, 10]
+            })
+          }).addTo(map);
+
+          map.setView([lat, lng], 16);
+        } else {
+          console.log("User di luar area ITS:", lat, lng);
+          showToast('⚠️ Anda berada di luar area jangkauan aplikasi (ITS).', 'warning');
+        }
+      }
+
+      if (currentToilet) {
+        showToiletDetail(currentToilet);
       }
     },
     (err) => {
       showToast('❌ Gagal membaca lokasi GPS: ' + err.message, 'error');
     },
-    { enableHighAccuracy: true, timeout: 10000 }
+    { 
+      enableHighAccuracy: true, 
+      maximumAge: 0,
+      timeout: 10000 
+    }
   );
 }
 
