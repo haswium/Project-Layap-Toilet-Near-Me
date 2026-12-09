@@ -192,10 +192,3 @@ JOIN (
 ) AS data(name, image_url) ON t.name = data.name
 WHERE NOT EXISTS (SELECT 1 FROM toilet_images i WHERE i.toilet_id = t.id);
 
--- 8. SETUP ADMIN
-INSERT INTO public.profiles (id, email, role)
-SELECT id, email, 'admin' FROM auth.users WHERE email = 'admin1@gmail.com'
-ON CONFLICT (id) DO UPDATE SET role = 'admin';
-
--- VERIFIKASI AKHIR
-SELECT email, role FROM profiles WHERE email = 'admin1@gmail.com';
