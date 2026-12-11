@@ -263,6 +263,10 @@
           } else {
             activeFilters = activeFilters.filter(f => f !== filter);
           }
+          document.querySelector('.search-filter-bar')?.classList.toggle(
+            'has-active-filters',
+            activeFilters.length > 0
+          );
           applyFilters();
         };
       });

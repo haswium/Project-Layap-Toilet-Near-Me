@@ -671,3 +671,32 @@
     height: 2.375rem;
   }
 }
+
+@media (max-width: 600px) {
+  .search-filter-bar:not(.is-expanded):not(:focus-within) > :not(.search-input-wrapper) {
+    display: none;
+  }
+
+  .search-filter-bar:not(.is-expanded):not(:focus-within) .search-input-wrapper {
+    margin-bottom: 0;
+  }
+
+  .search-filter-bar .input {
+    font-size: 1rem;
+  }
+
+  .search-filter-bar.has-active-filters:not(.is-expanded):not(:focus-within)::after {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    right: 0.2rem;
+    z-index: 1;
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: #432f2e;
+    border: 1px solid var(--yellow-cream);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+}

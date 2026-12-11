@@ -23,6 +23,21 @@ function initMainMap() {
     maxBoundsViscosity: 1.0
   });
 
+  const searchPanel = document.querySelector('.search-filter-bar');
+  const searchInput = document.getElementById('searchInput');
+  const mobileViewport = window.matchMedia('(max-width: 600px)');
+  if (searchPanel && searchInput) {
+    searchInput.addEventListener('focus', () => {
+      if (mobileViewport.matches) searchPanel.classList.add('is-expanded');
+    });
+
+    map.on('click', () => {
+      if (!mobileViewport.matches) return;
+      searchPanel.classList.remove('is-expanded');
+      if (document.activeElement === searchInput) searchInput.blur();
+    });
+  }
+
   L.control.zoom({ position: 'bottomright' }).addTo(map);
 
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
