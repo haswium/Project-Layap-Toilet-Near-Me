@@ -34,6 +34,3 @@ const APP_CONFIG = {
   STORAGE_BUCKET: 'toilet-photos'
 };
 
-// Admin credentials (for demo purposes)
-const ADMIN_EMAIL = 'admin1@gmail.com';
-const ADMIN_PASSWORD = 'adminada4';
