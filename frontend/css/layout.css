@@ -318,7 +318,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  z-index: 998;
+  z-index: 1001;
   background: var(--white);
   border: 1px solid #e2d7b8;
   border-radius: 14px;
